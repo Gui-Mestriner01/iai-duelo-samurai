@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -218,7 +220,11 @@ private fun DuelHeader(state: DuelUiState, onExit: () -> Unit) {
 
 @Composable
 private fun OpponentIntro(opponent: Opponent) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    // Chefes com mais regras têm mais texto: rola em vez de espremer os selos
+    Column(
+        modifier = Modifier.verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         HankoSeal(text = opponent.kanji, size = 60.dp, stampIn = true)
         Spacer(Modifier.height(8.dp))
         Text(opponent.displayName, style = MaterialTheme.typography.headlineLarge, color = Iai.Sumi)

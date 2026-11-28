@@ -76,12 +76,15 @@ fun HankoSeal(
                 }
                 val corner = CornerRadius(this.size.width * 0.12f)
                 onDrawBehind {
+                    // Se o layout espremer o selo, não desenha nada (inset negativo derruba o app)
+                    if (this.size.minDimension < 4f) return@onDrawBehind
                     drawRoundRect(color = color, cornerRadius = corner)
-                    inset(this.size.width * 0.08f) {
+                    val border = this.size.minDimension * 0.08f
+                    inset(border) {
                         drawRoundRect(
                             color = textColor.copy(alpha = 0.85f),
-                            cornerRadius = CornerRadius(this.size.width * 0.08f),
-                            style = Stroke(width = this.size.width * 0.035f)
+                            cornerRadius = CornerRadius(this.size.minDimension * 0.08f),
+                            style = Stroke(width = this.size.minDimension * 0.035f)
                         )
                     }
                     // Falhas de tinta do carimbo
